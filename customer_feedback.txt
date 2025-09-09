@@ -1,0 +1,29 @@
+def positive_feedback_percentage(ratings):
+    if not ratings:   
+        return "No ratings available."
+
+    positive = 0
+    for r in ratings:
+        if r >= 4:
+            positive+=1
+    percentage = (positive / len(ratings)) * 100
+    return round(percentage, 2)
+
+
+ratings = []
+n = int(input("Enter number of ratings: "))
+
+for i in range(n):
+    while True:
+        try:
+            rating = int(input(f"Enter rating {i+1} (1-5): "))
+            if 1 <= rating <= 5:
+                ratings.append(rating)
+                break
+            else:
+                print("Invalid rating! Please enter a number between 1 and 5.")
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+result = positive_feedback_percentage(ratings)
+print(f"\nPositive Feedback: {result}%")
